@@ -27,12 +27,16 @@ Your AI coding agents. Your hardware. Your build decides when it's done.
 
 ## What it does
 
+<img src="assets/logo/DevAgentForceKnight.jpg" alt="DevAgentForce knight — an armoured rider on a rearing horse, carrying the crest shield" width="260" align="right" />
+
 - **Describe a task.** An agent builds it in its own git worktree.
 - **Your build checks it.** Build, test, lint. Pass, or it doesn't ship.
 - **You get a pull request.** Gitea, GitHub, Azure DevOps — or a local commit.
 - **Four agents. One form.** Claude Code, Codex, Antigravity, Pi. Failover built in.
 - **Secrets stay sealed.** Encrypted vault. Redacted logs. Scanned before push.
 - **Runs on your machine.** Linux, macOS, Windows, or one cloud VM.
+
+<br clear="right" />
 
 ## How it works
 

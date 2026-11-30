@@ -5,7 +5,7 @@ Pick a coding-agent CLI per task on the **Vendor | Model | Billing** row.
 | Vendor | CLI | Notes |
 |---|---|---|
 | **Anthropic** | `claude` | Claude Code. Most exercised |
-| **Google** | `agy` | Antigravity. Effort in the name: `gemini-3.1-pro-high`, `gemini-4-argon-high` (Gemini 4 Argon) |
+| **Google** | `agy` | Antigravity. Effort in the name: `gemini-4-hydrogen-high` (default), `gemini-4-neon-high`, `gemini-4-argon-high` (Gemini 4 Argon) |
 | **OpenAI** | `codex` | |
 | **Pi** | `pi` | Any OpenAI-compatible endpoint (OpenRouter, Z.AI). Off by default |
 
