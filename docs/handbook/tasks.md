@@ -4,7 +4,7 @@ Describe the job, pick the agent, watch it run.
 
 ## Create
 
-**Tasks → New Task** (`/tasks/new`) or *New Task* on the dashboard.
+**Tasks → New Task** (`/tasks/new`).
 
 | Field | Notes |
 |---|---|
@@ -14,7 +14,7 @@ Describe the job, pick the agent, watch it run.
 | **Description** | The agent's prompt. Name files and behaviour |
 | **Acceptance criteria** | Done condition. Read by verifier and retry loop |
 | **Git flow** | Branch + PR, patch, direct commit, untracked (default — nothing leaves the worktree) |
-| **Vendor / Model / Billing** | Which CLI, how paid |
+| **Model rotation profile** | Which models run it, in order, and how they are paid. `model:<name>` in the text or a message picks one (`model:opus-latest`), also per phase (`for planning model:a`). See *Model rotation* |
 | **Priority** | 1 critical, 2 high, 3 medium (default), 4 low |
 | **Run action on completion** | Verify, or a follow-up action |
 
@@ -46,7 +46,7 @@ Page shows the **event timeline** (retries, classified errors, verifications), *
 ## Dictate
 
 **Dictate** beside the description (plain http: **Dictate audio file**).
-- Greyed phrase at the cursor; finished phrases are typed in. **Stop** or submit — pending speech kept.
+- Each finished phrase is typed in at the cursor. **Stop**, or just submit.
 - Engine: Google Gemini (`GEMINI_API_KEY`) or local Whisper (`DICTATION_STT_URL`).
 - Live needs HTTPS or localhost. Plain http records a clip (phone recorder or file).
 

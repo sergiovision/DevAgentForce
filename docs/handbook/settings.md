@@ -1,6 +1,6 @@
 # Settings and environment
 
-**Settings** (`/settings`): General, Backup & Restore, License, System LLM, Memory, Database, then one area per `.env` group. Secrets: `/secrets`.
+**Settings** (`/settings`): General, Backup & Restore, License, Vendors, Statistics, System LLM, Memory, Database, Connectors, Integrations, Skills, MCP Servers, Jobs, then one area per `.env` group. Secrets: `/secrets`.
 
 ## General
 
@@ -25,7 +25,7 @@ With an encryption key, saves sealed (e.g. `global/PGUSER`) and clears `.env`; w
 
 ## Notifications
 
-Telegram, Discord (opt-in via env): start, success, failure, failover; Pro adds budget and preflight alerts.
+Telegram, Discord (opt-in via env): start, success, failure, model switch; Pro adds budget and preflight alerts.
 
 Telegram commands: `/status`, `/approve KEY`, `/reject KEY`, `/cancel KEY`, `/retry KEY`, `/pause`, `/resume`, `/mode`, `/help`. Pro: `/reply KEY <message>`, `/inbox`, `/digest`, `/budget KEY`.
 

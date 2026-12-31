@@ -30,7 +30,7 @@ Fix, then **Continue** (same session) or **Re-run**.
 
 ## Agent issues
 
-- **429** — in-call backoff, `rate_limit_backoff` events. Constant? Fewer concurrent tasks per vendor, or a **backup vendor**.
+- **429 / quota** — a short limit is retried once, then the task moves to the next step of its **model rotation profile**. *Waiting for quota* resumes by itself. Constant? Fewer concurrent tasks per vendor, or add a step on another vendor (Settings → Vendors → Model rotation).
 - **CLI "not found"** — install on the worker, on `PATH`, or switch vendor. Max billing: log in on the host once.
 - **Out of turns** — raise **Max turns** or **Continue**. Recurring = under-specified.
 - **Going in circles** — **Compact**: brief of tried, dead, next; clean conversation.

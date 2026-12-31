@@ -5,12 +5,14 @@ Every choice removes a moving part. Goal: one operator installs, backs up and up
 | Layer | Choice | Why |
 |---|---|---|
 | Worker | Go | Static binary, concurrency, subprocess control |
-| Web | Next.js 15, React 19, CoreUI | Server pages, live client panels, API in one deployable |
+| Web | Next.js 16, React 19, CoreUI | Server pages, live client panels, API in one deployable |
 | Database | PostgreSQL 16+ with pgvector (installers bundle 18.x) | Records, queue, pub/sub, vectors in one store |
 | Queue | PostgreSQL-native | No broker. Enqueue commits with the task row. |
 | Real-time | LISTEN/NOTIFY over WebSocket | No extra pub/sub service |
 | Agents | Claude Code, Codex, Antigravity, Pi CLIs | Mature harnesses, not reinvented |
 | Desktop | Tauri v2 (Rust) | Small native shell, macOS, Windows, Linux |
+| Native helpers | Rust executables beside the Go binaries | Hot paths, e.g. the session-search prefilter |
+| Editors | VS Code extension; ACP bridge (`devagentforce-acp`) | Chat with agents from the editor |
 | Charts | Chart.js | Light analytics |
 | Notifications | Telegram, Discord | Where operators already are |
 
@@ -63,6 +65,12 @@ One backup includes work in flight. Bundled server or bring your own. Cost: queu
 - Runs the same files as the native install as supervised children: worker, portable Node with dashboard, private PostgreSQL.
 - Uses the OS webview. No bundled browser.
 - Rust handles supervision, tray notices, on-device dictation.
+
+## Rust native helpers
+
+- Small Rust executables ship in `bin/` beside the Go binaries — today the session-search prefilter. Rust never links into Go: the worker finds a helper by path.
+- Built for all six release targets; a release without them is refused.
+- A port keeps a Go fallback for one release, then the fallback is deleted.
 - One release, one data dir, one database with the console install. If it is already running, the app opens it.
 
 ## Deliberately absent

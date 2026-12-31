@@ -32,7 +32,7 @@ Your AI coding agents. Your hardware. Your build decides when it's done.
 - **Describe a task.** An agent builds it in its own git worktree.
 - **Your build checks it.** Build, test, lint. Pass, or it doesn't ship.
 - **You get a pull request.** Gitea, GitHub, Azure DevOps — or a local commit.
-- **Four agents. One form.** Claude Code, Codex, Antigravity, Pi. Failover built in.
+- **Four agents. One form.** Claude Code, Codex, Antigravity, Pi. Model rotation built in.
 - **Secrets stay sealed.** Encrypted vault. Redacted logs. Scanned before push.
 - **Runs on your machine.** Linux, macOS, Windows, or one cloud VM.
 
@@ -102,12 +102,12 @@ Watch every step live. Message the agent mid-run. Stop it anytime.
 
 | | Free | Pro |
 |---|:---:|:---:|
-| Pipeline, verification, retries, four vendors, failover | ✓ | ✓ |
+| Pipeline, verification, retries, four vendors, model rotation, model statistics | ✓ | ✓ |
 | Every git host and flow, skills, Ask Agent, schedules | ✓ | ✓ |
-| Secrets vault, external MCP servers | ✓ | ✓ |
+| Secrets vault, external MCP servers, VS Code extension | ✓ | ✓ |
 | Subscription billing, live Sessions steering | | ✓ |
 | Plan approval, review loop, budget breaker, PR secret scan | | ✓ |
-| Memory, semantic search, MCP server, A2A gateway | | ✓ |
+| Memory, semantic search, MCP server, A2A gateway, ACP editors | | ✓ |
 
 [Full comparison](docs/editions.md) · [Get Pro](https://capitaltools.app/devagentforce)
 

@@ -4,10 +4,10 @@
 
 ## What you get
 
-- **Every session, not only ours.** One tab per active vendor: Claude Code, Codex, Antigravity, Pi. Includes sessions you started by hand.
-- **Linked to tasks.** Shows task and repository. Retries, continuations and failover fold to the newest per task.
+- **Every session, not only ours.** One merged list across Claude Code, Codex, Antigravity and Pi — no vendor tabs, because a task can move between models. Includes sessions you started by hand.
+- **Grouped by task.** The task is the top row, with a badge for the model running now; under it, one session per model that worked on it. Sessions without a task group by folder name.
 - **Live transcripts.** Assistant turns, tool calls, tool results. Long events expand on demand. All redacted.
-- **Opens on the running task's** vendor tab.
+- **Light or dark** transcript, remembered per browser.
 - **Steering:** message, approve or reject a plan, answer a side-effect gate, stop. Pi: into the live run. Others: next attempt.
 - **Session search** across every provider. A hit opens the session, term highlighted.
 - **Usage batteries** where the vendor reports limits. Never estimated.

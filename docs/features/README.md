@@ -20,7 +20,9 @@ Everything DevAgentForce does, by area. **Free** runs on vendor API keys. **Pro*
 | Feature | Edition |
 |---|---|
 | [Claude Code, Codex, Antigravity, Pi](agent-backends.md) | **Free** |
-| [Vendor failover, rate-limit backoff](agent-backends.md) | **Free** |
+| [Model rotation: Default profile, switch on quota or outage](model-rotation.md) | **Free** |
+| [Named rotation profiles, model recommendations](model-rotation.md) | **Pro** |
+| [Model statistics: success, honesty, cost per model](model-statistics.md) | **Free** |
 | [Per-vendor parallelism on one repository](pipeline-and-tasks.md) | **Free** |
 | [Subscription billing (Claude Max, ChatGPT Plus, Google AI Pro)](agent-backends.md) | **Pro** |
 | [Live sessions, in-flight steering, session search](sessions-observatory.md) | **Pro** |
@@ -41,7 +43,7 @@ Everything DevAgentForce does, by area. **Free** runs on vendor API keys. **Pro*
 
 | Feature | Edition |
 |---|---|
-| [Per-repository memory, local embeddings](memory-and-knowledge.md) | **Pro** |
+| [Per-repository memory, local or cloud embeddings](memory-and-knowledge.md) | **Pro** |
 | [Semantic code and doc search](memory-and-knowledge.md) | **Pro** |
 | [Ideas backlog tree, repository binding](ideas-backlog.md) | **Free** |
 | [Ideas Expand / Decompose](ideas-backlog.md) | **Pro** |
@@ -54,6 +56,8 @@ Everything DevAgentForce does, by area. **Free** runs on vendor API keys. **Pro*
 |---|---|
 | [External MCP servers, tool classes, call audit](mcp.md) | **Free** |
 | [Built-in DevAgentForce MCP server](mcp.md) | **Pro** |
+| [VS Code extension: one chat](editor-integrations.md) | **Free** |
+| [VS Code parallel chats, ACP bridge for Zed and JetBrains](editor-integrations.md) | **Pro** |
 | [Telegram and Discord notifications](messaging-and-telegram.md) | **Free** |
 | [Telegram control, inter-task messages, webhooks](messaging-and-telegram.md) | **Pro** |
 | [Azure DevOps work-item import](ideas-backlog.md) | **Pro** |
@@ -74,7 +78,7 @@ Everything DevAgentForce does, by area. **Free** runs on vendor API keys. **Pro*
 | [Encrypted backup and restore](backup-restore.md) | **Free** |
 | [Release check, new-version notice](worker-fleet.md) | **Free** |
 | [Crew page: every instance on one page](worker-fleet.md) | **Pro** |
-| [Desktop app for macOS, Windows, Linux](desktop-app.md) | **Free** |
+| [Desktop app for macOS (Apple Silicon, Intel), Windows, Linux](desktop-app.md) | **Free** |
 | [On-device dictation](desktop-app.md) | **Free** |
 
 ## More

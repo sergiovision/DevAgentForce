@@ -40,7 +40,7 @@ flowchart LR
 - **Worktrees.** One per task, branch `agent/DEV-123`. Your checkout untouched.
 - **Error-aware retries.** Import, compile, test, merge-conflict. Hard or repeating errors stop the loop.
 - **Repo map.** Symbol index across many languages, before the first turn.
-- **Timeline.** Typed live events: retries, errors, verification, failover, cost.
+- **Timeline.** Typed live events: retries, errors, verification, model switches, cost.
 - **Analytics.** Queue, success rate, cost per vendor, duration, turns, tokens, cost per PR. 7 to 90 days.
 - **Board.** Grid or kanban: Queued, Active, Needs You, Shipped, Stalled. Live.
 

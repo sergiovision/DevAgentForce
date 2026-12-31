@@ -28,6 +28,7 @@ Describe a job. A coding agent (Claude Code, Codex, Antigravity, Pi) does it in 
 | **Secrets** (`/secrets`) | Encrypted store, import from `.env` |
 | **Logs** (`/logs`) | Live worker and web output |
 | **Crew** (`/workers`, Pro) | Other instances: liveness, pause/resume |
+| **Settings → Statistics** | Which model does which work best |
 | **Sessions** (`/sessions`) | Live CLI transcripts; Pro search |
 | **Connectors** (Settings, Pro) | Tracker items → pending tasks or ideas |
 

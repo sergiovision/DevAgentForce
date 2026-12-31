@@ -11,10 +11,13 @@ Bring your own AI. We never resell model access.
 | **Pipeline** | Queue, task types, isolated worktree | ✓ | ✓ |
 | | Verification: your build, test, lint | ✓ | ✓ |
 | | Error-aware retries | ✓ | ✓ |
-| | Outcome forecast | baseline | similar tasks |
 | | Reality gate — no evidence, no run | | ✓ |
 | | Budget breaker — cost and time ceilings | | ✓ |
-| **Agents** | Claude Code, Codex, Antigravity, Pi + failover | ✓ | ✓ |
+| **Agents** | Claude Code, Codex, Antigravity, Pi | ✓ | ✓ |
+| | Model rotation — switch on quota, outage, bad key | Default profile | named profiles |
+| | Model statistics | ✓ | ✓ + recommendations |
+| | VS Code extension | 1 chat | up to 4 chats |
+| | ACP bridge for Zed and JetBrains | | ✓ |
 | | Per-vendor parallelism | ✓ | ✓ |
 | | API-key billing | ✓ | ✓ |
 | | Subscription billing (Claude Max, ChatGPT Plus, Google AI Pro/Ultra) | | ✓ |
@@ -29,7 +32,7 @@ Bring your own AI. We never resell model access.
 | | PR preflight: secrets, size, scope | | ✓ |
 | | Patch export | | ✓ |
 | **Knowledge** | Repo map, architecture diagram | ✓ | ✓ |
-| | Memory knowledge base, local embeddings | | ✓ |
+| | Memory knowledge base, local or cloud embeddings | | ✓ |
 | | Semantic search across repos | | ✓ |
 | **Integrations** | External MCP servers, tools classified, calls audited | ✓ | ✓ |
 | | Built-in MCP server | | ✓ |

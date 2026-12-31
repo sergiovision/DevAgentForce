@@ -20,7 +20,7 @@ On New Task and Quick Task:
 
 **Review the changes before delivering**: after verify, a reviewer reads the changes; the task's agent fixes or declines; re-verify; repeat until clean or a limit. Then normal delivery.
 
-- **Reviewer vendor / model** — blank = task's. On failure, once to the backup pair.
+- **Reviewer vendor / model** — blank = task's. On failure, once to another model of the task.
 - **Max rounds** 1–10 (default 4). No retries used; cost and time hit the budget.
 - From round 3, only *blocking* findings (wrong code, broken contract, leaked secret, missing tests) get fixed.
 - **Filtered**, never sent: no quoted evidence, confidence < 80, duplicates, declined.

@@ -21,7 +21,8 @@ Only servers you registered and reviewed.
 - **Secrets stay in the [vault](secrets-vault.md).** Headers and env values are references. Never written to disk.
 - **Call audit** on the task page under **External tools**: server, tool, class, errors, redacted input.
 - **Presets:** documentation lookup, Atlassian Jira and Confluence. Custom stdio or streamable-HTTP. Import `.mcp.json`.
-- **Per-vendor status.** A CLI that cannot enforce per-run policy gets nothing mounted. Settings says why.
+- **OAuth sign-in** for hosted servers. The token goes straight to the vault.
+- **Per-vendor status.** Claude Code, Codex and Antigravity mount registered servers; Pi cannot. Settings says why.
 
 ## Built-in server (Pro)
 

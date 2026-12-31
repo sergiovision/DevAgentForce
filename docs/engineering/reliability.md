@@ -75,7 +75,7 @@ An agent's "done" is not evidence. The repo's own commands decide:
 
 - A **quality receipt** fingerprints the diff with each result. Verified change = shipped change.
 - A hook refusing the commit is a failed attempt.
-- Delivery short of the promised git flow is never success. No retry or failover changes that.
+- Delivery short of the promised git flow is never success. No retry or model switch changes that.
 
 ## Events
 
@@ -86,9 +86,9 @@ An agent's "done" is not evidence. The repo's own commands decide:
 
 | Unavailable | Behaviour |
 |---|---|
-| Embedding service | Lexical search lanes |
+| Embedding service | Keyword search lanes |
 | An evidence block | Omitted. Task proceeds. |
-| Primary vendor rate-limited | Backoff without using a retry, then failover if set |
+| Primary vendor rate-limited or out of quota | One retry, then the next rotation step; all steps cooling → wait for quota, resume by itself |
 | Context overflow | One compaction and retry, no retry used |
 | Notification channel | Logged. Outcome unaffected. |
 

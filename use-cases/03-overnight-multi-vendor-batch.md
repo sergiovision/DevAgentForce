@@ -15,21 +15,20 @@ One vendor's rate limit stalls the batch by task five. Switching vendors by hand
 ## How it runs
 
 1. **Queue.** Create tasks by hand, from templates, from Ideas nodes or via Ask Agent. Priority 1 (critical) to 4 (low); dispatch by priority, then age.
-2. **Spread vendors.** Set a primary and a **backup** vendor and model per task. Different vendors run side by side, even on one repo — each task has its own worktree.
-3. **Absorb 429s.** Retried inside the same call with growing backoff. No task retry spent.
-4. **Fail over.** If the primary exhausts retries: work is committed, the backup starts a fresh session, you are notified.
+2. **Spread vendors.** Give the batch a **model rotation profile** with steps on several vendors (Settings → Vendors → Model rotation). Different vendors run side by side, even on one repo — each task has its own worktree.
+3. **Absorb 429s.** A short limit is retried once on the same model. No task retry spent.
+4. **Rotate.** Quota, outage or a rejected key: the next step takes over with a handover — diff, commits, last failure. Every step cooling down? The task waits for quota and resumes by itself. You are notified of each switch.
 5. **Hold the gates.** Every task passes the verifier. Pro adds per-task cost and wall-clock ceilings, with a warning first.
-6. **Report.** Telegram or Discord carry start, success, failure and failover. Pro `/digest` summarises results and cost; analytics show cost per PR, duration, tokens.
+6. **Report.** Telegram or Discord carry start, success, failure and model switches. Pro `/digest` summarises results and cost; analytics show cost per PR, duration, tokens.
 
 ```mermaid
 flowchart TD
     A["Prioritised batch"] --> B["Queue"]
     B --> C["Primary vendor"]
-    C --> D{"Rate limited?"}
-    D -- "Yes" --> E["Backoff in same call"]
-    E --> F{"Retries exhausted?"}
-    F -- "No" --> C
-    F -- "Yes" --> G["Failover to backup vendor"]
+    C --> D{"Provider failed?"}
+    D -- "Short 429" --> E["Retry once"]
+    E --> C
+    D -- "Quota, outage, bad key" --> G["Next rotation step + handover"]
     D -- "No" --> H["Verifier"]
     G --> H
     H --> I["PRs and morning digest"]
@@ -44,8 +43,8 @@ flowchart TD
 
 ## Edition
 
-- **Free:** queue, priorities, all four vendors, per-vendor parallelism, retries, backoff, failover, analytics, Telegram/Discord. Bills via API keys.
-- **Pro adds:** subscription (Max) billing on Claude Max, ChatGPT Plus or Google AI Pro/Ultra logins; budget breaker; daily digest and `/budget`; live Sessions observatory to watch and steer.
+- **Free:** queue, priorities, all four vendors, per-vendor parallelism, retries, the Default rotation profile, model statistics, analytics, Telegram/Discord. Bills via API keys.
+- **Pro adds:** subscription (Max) billing on Claude Max, ChatGPT Plus or Google AI Pro/Ultra logins; named rotation profiles, fleet-wide cooldowns and model recommendations; budget breaker; daily digest and `/budget`; live Sessions observatory to watch and steer.
 
 ## Related
 

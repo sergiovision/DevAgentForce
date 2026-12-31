@@ -25,7 +25,8 @@ Skill, research, admin and repo-less tasks. No worktree. No PR.
 
 ## Artifact registry (Pro)
 
-- Task files registered with kind, size, vendor, model. Latest version kept.
+- Task files registered with kind, size, vendor, model. Latest version kept. 5 MB per file.
+- **Live.** Files appear while the agent works. Coding tasks file their plan, final message and **Deliverables folder** (outside the repo). Also in the Sessions toolbar.
 - Drawer or full page. Download. Previews redacted.
 - **Pinned inputs.** Earlier artifacts as read-only inputs. This is how an approved `PLAN.md` reaches Implement.
 - Missing pinned input: the task fails up front. No guessing.

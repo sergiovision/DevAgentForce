@@ -9,6 +9,7 @@ The product checks AI changes with deterministic tools. The codebase meets the s
 | Unit | One module via its public surface | Always |
 | Integration | Queue, locks, scheduler, runner on PostgreSQL | With a test DB. Loud skip otherwise. |
 | Contract | Golden files, shared Go/TypeScript fixtures | Always |
+| Eval | Golden case sets (exact, or graded against a recorded baseline), e.g. code-search hit@k | Always |
 | Smoke | Every public surface answers | Live stack |
 | End-to-end | Real app, real browser, fake agent CLIs | On demand |
 

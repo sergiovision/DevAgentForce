@@ -8,7 +8,7 @@ flowchart LR
     D1["1 Feature modules"] --> D2["2 Map checked by imports"] --> D3["3 Typed seams"]
   end
   subgraph R["Runtime"]
-    D4["4 Multi-vendor"] --> D5["5 Failover"]
+    D4["4 Multi-vendor"] --> D5["5 Model rotation"]
     D6["6 Error-class retries"] --> D8["8 Rate-limit backoff"]
     D7["7 Repo map"]
   end
@@ -48,14 +48,14 @@ flowchart TB
 ## 4. Multi-vendor agent backends
 
 - **Context.** One provider means its prices, limits, outages and roadmap.
-- **Decision.** One adapter per vendor: Claude Code, Codex, Antigravity (Gemini), Pi (OpenAI-compatible). Per-task vendor, model, billing mode.
+- **Decision.** One adapter per vendor: Claude Code, Codex, Antigravity (Gemini), Pi (OpenAI-compatible). Per-task model rotation profile of vendor, model and billing steps.
 - **Consequences.** Four formats to parse, pinned by recorded fixtures and fake CLIs. When Google retired its old Gemini CLI, only one adapter changed.
 
-## 5. Automatic vendor failover
+## 5. Model rotation profiles
 
-- **Context.** An overnight batch dead on one rate limit wastes the night.
-- **Decision.** After the primary exhausts retries, commit work in progress, clear the session, start a fresh loop on the backup vendor.
-- **Consequences.** No human needed. The backup starts from committed work, not session memory. Failover is its own event, so cost stays attributable.
+- **Context.** An overnight batch dead on one rate limit wastes the night. A single backup vendor, tried only after all retries, came too late and too rarely.
+- **Decision.** Each task runs on an ordered profile of 1–8 vendor + model + billing steps. Only provider failures switch: quota, outage, rejected key, missing CLI. A short rate limit retries once first. Work failures never switch. The next model gets a handover: diff, commits, last failure, operator messages. Every step cooling → the task waits for quota and resumes by itself (fails after 6 h).
+- **Consequences.** No human needed, no retry spent on a provider's problem. Cooldowns are shared fleet-wide (Pro). Each switch is its own event, so cost and per-model statistics stay attributable. Replaced the per-task backup vendor/model; old tasks were migrated to two-step profiles.
 
 ## 6. Retries by error class
 
@@ -67,12 +67,13 @@ flowchart TB
 ```mermaid
 flowchart TD
   E["Attempt failed"] --> C{"Classify"}
-  C -- "rate limit" --> B["Backoff with jitter, no retry spent"] --> A["Retry"]
+  C -- "short rate limit" --> B["Retry once, no retry spent"] --> A["Retry"]
+  C -- "quota, outage, bad key" --> FO2["Next rotation step, handover"] --> A
   C -- recoverable --> H["Retry with targeted hint"] --> A
   C -- "hard or repeated" --> X["Escalate to you"]
   A --> Q{"Retries exhausted?"}
   Q -- no --> E2["Next attempt"]
-  Q -- yes --> FO["Commit work, fail over to backup vendor"]
+  Q -- yes --> FO["Escalate: task failed"]
 ```
 
 ## 7. Multi-language repo map

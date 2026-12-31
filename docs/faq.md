@@ -11,7 +11,7 @@ You describe a task. An agent CLI works in its own worktree with only the secret
 Your build, tests and lint check it; failures retry with a hint; a PR opens. See [use cases](../use-cases/README.md).
 
 **Free vs Pro?**
-Free is a complete pipeline: queue, four vendors with failover, retries, dashboard, Skills, schedules, all git flows and hosts, MCP, vault, backup. Runs on API keys.
+Free is a complete pipeline: queue, four vendors with model rotation, retries, dashboard, Skills, schedules, all git flows and hosts, MCP, vault, backup. Runs on API keys.
 Pro adds subscription billing, Sessions, memory search, workflows, review loop, budget breaker, PR preflight, rich Telegram, A2A and more. Full split: [Editions](editions.md).
 
 **Do I need a Pro licence?**
@@ -48,10 +48,10 @@ On Free, yes. Pro adds subscription (Max) billing: the CLI uses your Claude Max,
 That login must exist on the worker machine. Pi always bills by API key.
 
 **Which vendor first?**
-The CLI you already have logged in. Set a **backup vendor** for automatic failover on rate limits.
+The CLI you already have logged in. Add a second vendor as a step of the Default **model rotation profile** (Settings → Vendors) and tasks switch to it when the first is out of quota.
 
 **What does it cost to run?**
-Your licence (Pro) plus your AI vendor's charges. We never resell inference. Memory search is local and free.
+Your licence (Pro) plus your AI vendor's charges. We never resell inference. Memory search is local and free by default; cloud embedding providers are opt-in.
 Dashboard shows total, per-PR and per-task cost. On subscription billing cost reads zero; token charts still show size.
 
 **Grok, DeepSeek or local models?**
@@ -86,7 +86,7 @@ Five layers: encrypted vault (never returned by the API), redaction in prompts, 
 See [Secrets vault](features/secrets-vault.md).
 
 **Does my code leave my network?**
-Only to the AI vendor you chose, under your account. Capital Tools never sees your code, repos or prompts. Embeddings run locally.
+Only to the AI vendor you chose, under your account. Capital Tools never sees your code, repos or prompts. Embeddings run locally unless you pick a cloud embedding provider.
 
 **Without internet?**
 Yes, apart from your AI vendor — or a local model via Pi. Air-gapped hosts can activate Pro offline.

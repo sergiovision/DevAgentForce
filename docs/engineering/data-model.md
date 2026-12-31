@@ -49,7 +49,7 @@ erDiagram
 
 | Group | Entities | Key point |
 |---|---|---|
-| Work | repos, tasks, task_runs, task_events, review_findings | Runs separate from tasks: retries, failover and cost stay queryable |
+| Work | repos, tasks, task_runs, task_events, review_findings | Runs separate from tasks: retries, model switches and cost stay queryable |
 | Reuse | skill_sources, skills, skill_invocations, task_templates, schedules, schedule_runs | Each schedule fire keeps its own result folder |
 | Planning | ideas, workflows, workflow_templates | Ideas form a tree. Conversion keeps the link. |
 | Outputs | artifacts, task_messages | A message to a not-yet-created task key waits for it |

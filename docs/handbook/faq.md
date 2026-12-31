@@ -4,7 +4,7 @@ Short answers. Deeper: stuck tasks, setup, secrets, backup.
 
 **API key needed?** Only for *API Platform*. *Max (subscription)* strips it; the CLI uses your login (`claude login`, `codex login`, Google OAuth for `agy`) — **on the worker machine**.
 
-**Which vendor first?** The CLI you have logged in. Add a **backup vendor** for rate-limit failover.
+**Which vendor first?** The CLI you have logged in. Add a second vendor as a step of the Default **model rotation profile** (Settings → Vendors); tasks switch to it when the first is out of quota.
 
 **Task created, nothing happened.** Web writes the queue, worker reads it. Web was down → **Re-run**. Worker down → stays `queued`. Queue paused? Settings or Telegram `/status`.
 

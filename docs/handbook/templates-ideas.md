@@ -4,7 +4,7 @@ Save the repeat task. Grow ideas into tasks. Run work on a clock.
 
 ## Templates (`/templates`)
 
-Preset: description, criteria, type, git flow, vendor/model, backup, billing, max turns, `/task-verify`. Pick on New Task; edit what differs. For anything typed twice — release checklists, dependency bumps, audits.
+Preset: description, criteria, type, git flow, model rotation profile, max turns, `/task-verify`. Pick on New Task; edit what differs. For anything typed twice.
 
 ## Ideas/Backlog (`/ideas`)
 
@@ -17,7 +17,11 @@ Nested notes tree.
 - **Counts** — pill = direct items; hover = total with sub-folders.
 - **Resize** — drag the divider; remembered per browser; stacks below tablet width.
 
-**Convert to Task** — the only exit. Title, body, inherited repo carry over; type from the form (coding, or `research` for a plan). No "Convert to Plan" — the DevPlan skill is unchanged (`POST /internal/generate-plan`).
+**Convert to Task** — title, body, inherited repo carry over; type from the form (coding, or `research` for a plan). No "Convert to Plan" — the DevPlan skill is unchanged (`POST /internal/generate-plan`).
+
+**Skill Run** — opens the form as a `skill` task, Skill picker focused, the idea's text as description. Like Research, does not mark the idea converted.
+
+**Autosave** — 2 s after you stop typing, and on switching item, leaving or handing off. *"Unsaved changes — autosaving…"* while pending; a failed save says so and keeps your text.
 
 `@Backlog: Root/Payments` in a description hands the agent a whole folder. See *Working across more than one repository*.
 

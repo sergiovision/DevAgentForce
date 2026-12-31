@@ -22,6 +22,8 @@ In the panel every write is a proposal.
 - **Writes are searchable at once — and only hints.** No review, no verification, no expiry. Check the repo before relying on one.
 - **Empty answers say why.** `no_match` = nothing stored. `unavailable` = search could not run (embeddings off, DB error). Never padded.
 
+This is the platform's *own* server. External servers your task runs may use: *External MCP servers*. Editors: *VS Code extension*, *ACP (Zed, JetBrains)*.
+
 **"Endpoint not found"** — worker down, free build, or repo never indexed. Start the worker; check `corpus_stats`. Creating tasks also needs the **dashboard** — the worker never writes the queue.
 
 ---

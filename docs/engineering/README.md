@@ -24,7 +24,7 @@ mindmap
     Delivery
       Four git flows
       Any git host
-      Vendor failover
+      Model rotation
     Quality
       Feature IDs
       Free-tree check

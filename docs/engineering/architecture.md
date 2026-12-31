@@ -2,7 +2,7 @@
 
 Three processes, one database. No broker. No cache tier.
 
-- **Web app** (Next.js 15) takes requests and shows live state.
+- **Web app** (Next.js 16) takes requests and shows live state.
 - **Go worker** runs the work.
 - **PostgreSQL + pgvector** is system of record, job queue and event bus.
 - Vendor agent CLIs do the coding as worker subprocesses.
@@ -36,7 +36,7 @@ Everything in the DevAgentForce box runs on operator hardware. Code leaves only 
 ```mermaid
 flowchart TB
   UI["Dashboard (React 19)"]
-  subgraph web["Web app (Next.js 15)"]
+  subgraph web["Web app (Next.js 16)"]
     API["API routes"]
     WS["WebSocket fan-out"]
   end

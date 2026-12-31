@@ -9,6 +9,12 @@ What agents learned per repo: notes, facts, decisions, gotchas, optional transcr
 - **Learning** (on) — rank by feedback, lesson on failure (repeats counted), keep transcripts.
 - **Hygiene** — report-only check every 6 h; duplicate similarity, unused threshold.
 
+## Search by meaning
+
+Keyword search until embeddings are on. Set `EMBEDDING_PROVIDER` (`sidecar`, `openai`, `openai-compatible`, `gemini`, `ollama`) with model and key, restart. A cloud provider receives the text it embeds; `sidecar` and `ollama` can run locally. Changed provider or model? `devagentforce-admin reembed`; until then, keyword fallback.
+
+Code and doc search ranks names and paths first, accepts up to three rewordings, lists related files.
+
 ## Memory card (repo page)
 
 Search, filter (kind, flagged, failure lessons); facts in their own table. Per row: helpful, not helpful, flag stale/wrong with reason, invalidate (kept, not recalled).

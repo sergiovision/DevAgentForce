@@ -9,7 +9,7 @@
 
 ## Rich Telegram (Pro)
 
-- **Formatted messages:** start (vendor, model, repo), success (git flow, PR link, attempts, turns, cost, duration), failure, failover, budget warnings, preflight blocks, daily digest.
+- **Formatted messages:** start (vendor, model, repo), success (git flow, PR link, attempts, turns, cost, duration), failure, model switch, budget warnings, preflight blocks, daily digest.
 - **One-tap plan approval:** inline Approve and Reject.
 - **Several instances, one bot.** One instance polls and relays commands to the others.
 

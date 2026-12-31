@@ -17,7 +17,7 @@ Light tasks (skills, research, admin, repo-less) skip verifier and PR.
 | 7 | Plan gate | Pro: human approves, edits or rejects | Rejected, timed out |
 | 8 | Prompt blocks | Skills prepared. Unhonourable skill fails the task. | Yes |
 | 9 | Attempt loop | Agent, commit, verify, review (Pro), preflight (Pro), ship | Escalation, budget, gate |
-| 10 | Failover | Fresh loop on backup vendor if set | No |
+| 10 | Model rotation | Provider failure (quota, outage, bad key) → next profile step with a handover; all steps cooling → `queued`, *waiting for quota* | No |
 | 11 | Accounting | One token total for the task | No |
 | 12 | Outcome | Status, lessons, notification | No |
 | 13 | Finish (always) | Save work, harvest artifacts, keep or drop worktree | No |
@@ -66,8 +66,8 @@ sequenceDiagram
     W->>V: Build, test, lint
     V-->>W: Pass or classified failure
   end
-  opt Backup vendor set
-    W->>A: Fresh loop on backup
+  opt Provider fails (quota, outage, bad key)
+    W->>A: Next rotation step, with handover
   end
   W->>G: Push and open PR
   W->>DB: Status test

@@ -35,7 +35,7 @@ Rotate (per-secret `key_version`, no re-entry): old key → `VAULT_ENCRYPTION_KE
 ## Redaction and access
 
 - Known values (8+ chars) stripped by exact match from agent output, logs, messages. Preflight blocks a push carrying one.
-- A task gets its repo's allowed refs ∩ what it asks for (Pro), in the CLI subprocess env only.
+- Tasks you start, of any type (coding, skill, research, admin, editor chat), get every secret assigned to their repo (Pro); outside tasks must name theirs. Platform credentials excluded. Hidden ones are usable, never shown.
 
 ---
 

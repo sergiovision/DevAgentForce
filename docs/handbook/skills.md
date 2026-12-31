@@ -8,7 +8,7 @@ Reusable procedures: a folder with `SKILL.md` (frontmatter + Markdown) and optio
 - **Import** `SKILL.md`, `.zip`, `.skill`. **Export** a zip.
 - **Libraries** — folder, git repo, archive URL + sha256, catalogue, prompt-only catalogue. *Sync* shows updates; *Update*/*Rollback* move the pin; **Discover** browses. Read-only — **Duplicate** to edit.
 - Security scan: *blocked* never installs; *warn* starts disabled.
-- **Save as skill…** on a finished task — System LLM drafts, editor opens, nothing saved until Save. Offered once after three similar successes.
+- **Save as skill…** on a finished task — System LLM drafts, editor opens, nothing saved until Save. Offered after three similar tasks.
 
 ## Presets
 
@@ -16,13 +16,15 @@ Badge *preset*, read-only — **Duplicate** to edit.
 - `/grill-me` — interviews a plan until settled, writes a ready-to-run task.
 - `tdd`, `diagnosing-bugs`, `code-review`, `writing-for-agents`.
 - `senior-code` — smallest complete change; `target=` slims existing code.
+- `/improve-text` — rewrites text; `language=` (default English).
+- `/image2text` (Pro) — answers or transcribes each new image in a `folder=` until cancelled.
 - `webhook` — runs every webhook trigger delivery (Pro, *Triggers* on its card). *plan* answers the implied task; *act* does it in a coding task.
 - `/skills-index` — every skill and when to use it. Regenerated each sync.
 
 ## Use
 
-1. **Call** — a `skill` task. *Run Skill* opens New Task pre-picked; fill Parameters. Missing required value: agent stops, never guesses. *Parameter defaults* (Skills settings) pre-fill; task > yours > skill's.
-2. **Attach** — *Attached skills*, any type but script. Added to the prompt. Missing or disabled **fails the task**.
+1. **Call** — a `skill` task. *Run Skill* opens New Task pre-picked; fill Parameters. Missing required value: agent stops, never guesses. *Parameter defaults* (Skills settings) beat the skill's; **Recent** offers values used before.
+2. **Attach** — `skill_ids`, via the API or a template (no longer a field on the task pages). Added to the prompt. Missing or disabled **fails the task**.
 3. **Catalog** — *Skill catalog* on (Settings): each run sees a one-line list of its repo's allowed skills (repo *Skills available to agents*: inherit / none / all / list). Loaded only on match. **User-invoked** skills never listed.
 
 - Dependencies ("Skill tool with `tdd`", `requires:`) install too.
@@ -32,7 +34,7 @@ Badge *preset*, read-only — **Duplicate** to edit.
 ## Usage and versions
 
 - Per skill: runs, success rate, median tokens, use (called, attached, dependency, auto).
-- **Details**: origin, scan report, diff, trigger eval, publish checklist.
+- **Details**: origin, scan report, diff, eval.
 - Runs record a fingerprint; **Continue** after an edit makes the agent reload.
 
 ## In this panel

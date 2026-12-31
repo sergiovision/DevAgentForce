@@ -1,6 +1,6 @@
 # Memory and knowledge
 
-**Pro:** per-repository memory, hybrid recall, semantic code and doc search. **Free:** repo map and the optional local embedding service. Agents stop starting from zero.
+**Pro:** per-repository memory, hybrid recall, semantic code and doc search. **Free:** repo map and the optional embedding service. Agents stop starting from zero.
 
 ## Per-repository memory
 
@@ -32,7 +32,8 @@ flowchart LR
 
 ## Guarantees
 
-- **Local embeddings.** No cloud key. Code and memories never go to an embedding API. No service: keyword search, and it says so.
+- **Your choice of embeddings.** Local `sidecar` by default; `ollama` also local; `openai`, `openai-compatible` and `gemini` are opt-in and receive the text they embed. No embeddings: keyword search, and it says so. Changed model: `devagentforce-admin reembed`.
+- **Better code search.** Declared names and paths rank first; up to three rewordings per question; related files listed.
 - **Honest retrieval.** Nothing found → nothing returned. Every answer reports matched, partial or unavailable.
 - **Redaction first.** Secret values and secret-shaped strings removed before embedding or storage.
 - **Access:** agents during runs, Ask Agent, and the built-in [MCP](mcp.md) server from any MCP-capable CLI.

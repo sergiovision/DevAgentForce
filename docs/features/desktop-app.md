@@ -4,7 +4,7 @@
 
 ## The app
 
-- **Platforms:** macOS (Apple Silicon), Windows x64, Linux x64. Installers on your [downloads page](https://capitaltools.app/account/downloads).
+- **Platforms:** macOS (Apple Silicon and Intel), Windows x64, Linux x64 (`.deb`, `.AppImage`). Installers on your [downloads page](https://capitaltools.app/account/downloads).
 - **Self-contained.** Worker, dashboard and private PostgreSQL with pgvector. No Docker. No separate database.
 - **Attach or own.** A native service is running: the app opens it and leaves it on quit. Otherwise the app supervises its own. Same home folder either way.
 - **Self-healing.** Services start in order, each after the previous is healthy. Worker or dashboard dies: both restart with backoff. Database stays up.
@@ -16,7 +16,7 @@
 
 ## Dictation
 
-- Mic button in the task form and Ask Agent. Phrase in progress shown greyed. Finished phrases typed in.
+- Mic button in the task form and Ask Agent. Finished phrases typed in at the cursor.
 - **Desktop: on-device Whisper.** Downloaded once, checksum-verified. No cloud key. No quota. No audio leaves the machine.
 - **Shared.** The app serves the local console dashboard too, after one tray confirmation.
 - **Language per device**, so accents are not misread.

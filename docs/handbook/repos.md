@@ -12,7 +12,7 @@
 | **Local Git** | Existing folder on the worker. No clone, no remote |
 
 - Per-repo token beats global. Never cross providers — a Gitea token on GitHub (*"Invalid username or token"*) is refused.
-- Azure PAT per repo (`vault:<ref>` ok) or `AZURE_DEVOPS_TOKEN`. A dependent folder needs its own repo entry for Branch + PR.
+- Azure PAT per repo (`vault:<ref>` ok) or `AZURE_DEVOPS_TOKEN`. `AB#<id>` in a task's title or description links that work item to the PR.
 - Local Git: path in **Local Root Folder**. Never pushed, reset or cleaned. *Untracked* and *Patch* only.
 
 ## Settings
@@ -36,7 +36,7 @@ Local repo: *Untracked* edits your folder uncommitted; *Patch* commits on an `ag
 ## Isolation and tools
 
 - One bare mirror, one worktree per task. No collisions; your checkout is safe. Worktrees reset after — local folders left alone.
-- **Refresh Git** — re-fetch (local: revalidate). **Architecture diagram** — Mermaid module map, no LLM. **Reindex** — semantic index (Pro).
+- **Refresh Git** — re-fetch (local: revalidate). **Git View → Discard** — undoes only the files ticked in Changes. **Architecture diagram** — Mermaid module map, no LLM. **Reindex** — semantic index (Pro).
 
 ---
 

@@ -37,7 +37,7 @@ flowchart TD
 
 - A decision record to review, diff and archive, tied to its task.
 - A spec precise enough for an autonomous coding task.
-- Same queue, vendors, failover and notifications as coding tasks.
+- Same queue, vendors, model rotation and notifications as coding tasks.
 - More presets: `diagnosing-bugs`, `code-review`, `tdd`, `senior-code`, `writing-for-agents`, plus your own libraries.
 
 ## Edition
